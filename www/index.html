@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>Lab3 HTTP server</title>
+<body><h1>Lab3 HTTP GET / POST / CGI</h1>
+<p>This page is served by a C TCP socket server.</p>
+<form action="/cgi-bin/hello.py" method="post">
+<label>Name <input name="name" value="Linux student"></label>
+<button type="submit">Run POST CGI</button></form>
+<p><a href="/cgi-bin/hello.py?name=Lab3">Run GET CGI</a></p></body></html>
