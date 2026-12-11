@@ -1,0 +1,5 @@
+/bin/
+/evidence/
+__pycache__/
+*.py[cod]
+*.o

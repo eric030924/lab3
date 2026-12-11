@@ -232,7 +232,9 @@ int main(int argc, char **argv)
     if (argc > 3) { fprintf(stderr, "usage: %s [port] [document-root]\n", argv[0]); return 2; }
     int port = argc > 1 ? parse_port(argv[1]) : 8080;
     char root[PATH_MAX];
-    if (!realpath(argc > 2 ? argv[2] : "www", root)) { perror("document-root"); return 1; }
+    const char *document_root = argc > 2 ? argv[2] :
+        (access("www", F_OK) == 0 ? "www" : "07-http-cgi/www");
+    if (!realpath(document_root, root)) { perror("document-root"); return 1; }
     struct stat st;
     if (stat(root, &st) || !S_ISDIR(st.st_mode) || !strcmp(root, "/")) return 2;
     int listener = listen_local(port);

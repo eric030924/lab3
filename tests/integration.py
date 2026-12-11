@@ -141,7 +141,7 @@ def run_chat():
 
 def run_http():
     port=unused_port()
-    with server('http_server',port,str(ROOT/'www')):
+    with server('http_server',port,str(ROOT/'07-http-cgi'/'www')):
         def request(method,path,body=None,headers=None):
             connection=http.client.HTTPConnection('127.0.0.1',port,timeout=7)
             connection.request(method,path,body=body,headers=headers or {})
@@ -158,7 +158,7 @@ def run_http():
         check('HTTP missing file 404',request('GET','/missing.txt')[0]==404)
         check('HTTP unsupported method 405',request('DELETE','/')[0]==405)
         check('HTTP invalid URL 400',request('GET','/%00')[0]==400)
-        check('HTTP traversal blocked',request('GET','/%2e%2e/Makefile')[0]==403)
+        check('HTTP traversal blocked',request('GET','/%2e%2e/http_server.c')[0]==403)
         check('HTTP oversized POST refused',request('POST','/echo',headers={'Content-Length':'999999'})[0]==413)
         with socket.create_connection(('127.0.0.1',port),3) as s:
             s.sendall(b'POST /echo HTTP/1.1\r\nHost: localhost\r\nContent-Length: 1\r\nContent-Length: 1\r\n\r\nx')

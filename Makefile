@@ -11,32 +11,32 @@ core: $(addprefix bin/,$(PROGRAMS))
 gui: bin/gui_basics bin/editor bin/messenger
 bin:
 	mkdir -p bin
-bin/thread_demo: src/thread_demo.c | bin
+bin/thread_demo: 02-threads/thread_demo.c | bin
 	$(CC) $(CFLAGS) $< -o $@ -pthread
-bin/bounded_buffer: src/bounded_buffer.c | bin
+bin/bounded_buffer: 03-bounded-buffer/bounded_buffer.c | bin
 	$(CC) $(CFLAGS) $< -o $@ -pthread
-bin/alternate: src/alternate.c | bin
+bin/alternate: 04-alternating-threads/alternate.c | bin
 	$(CC) $(CFLAGS) $< -o $@ -pthread
-bin/tcp_echo_server: src/tcp_echo_server.c src/net.h | bin
+bin/tcp_echo_server: 05-tcp-echo/tcp_echo_server.c 05-tcp-echo/net.h | bin
 	$(CC) $(CFLAGS) $< -o $@
-bin/tcp_echo_client: src/tcp_echo_client.c src/net.h | bin
+bin/tcp_echo_client: 05-tcp-echo/tcp_echo_client.c 05-tcp-echo/net.h | bin
 	$(CC) $(CFLAGS) $< -o $@
-bin/chat_server: src/chat_server.c src/net.h | bin
+bin/chat_server: 06-multi-client-chat/chat_server.c 06-multi-client-chat/net.h | bin
 	$(CC) $(CFLAGS) $< -o $@
-bin/chat_client: src/chat_client.c src/net.h | bin
+bin/chat_client: 06-multi-client-chat/chat_client.c 06-multi-client-chat/net.h | bin
 	$(CC) $(CFLAGS) $< -o $@
-bin/http_server: src/http_server.c src/net.h | bin
+bin/http_server: 07-http-cgi/http_server.c 07-http-cgi/net.h | bin
 	$(CC) $(CFLAGS) $< -o $@
-bin/editor: src/editor.cpp | bin
+bin/editor: 09-qt-editor/editor.cpp | bin
 	$(CXX) $(CXXFLAGS) $< -o $@ $$(pkg-config --cflags --libs $(QT))
-bin/gui_basics: src/gui_basics.cpp | bin
+bin/gui_basics: 08-gui-basics/gui_basics.cpp | bin
 	$(CXX) $(CXXFLAGS) $< -o $@ $$(pkg-config --cflags --libs Qt5Widgets)
-bin/messenger: src/messenger.cpp src/file_transfer.cpp src/file_transfer.h | bin
-	$(CXX) $(CXXFLAGS) src/messenger.cpp src/file_transfer.cpp -o $@ $$(pkg-config --cflags --libs $(QT))
-bin/transfer_test: tests/transfer_test.cpp src/file_transfer.cpp src/file_transfer.h | bin
-	$(CXX) $(CXXFLAGS) -Isrc tests/transfer_test.cpp src/file_transfer.cpp -o $@ $$(pkg-config --cflags --libs Qt5Core)
-bin/stream_transfer_test: tests/stream_transfer_test.cpp src/file_transfer.cpp src/file_transfer.h | bin
-	$(CXX) $(CXXFLAGS) -Isrc tests/stream_transfer_test.cpp src/file_transfer.cpp -o $@ $$(pkg-config --cflags --libs Qt5Core)
+bin/messenger: 10-gui-messenger/messenger.cpp 10-gui-messenger/file_transfer.cpp 10-gui-messenger/file_transfer.h | bin
+	$(CXX) $(CXXFLAGS) 10-gui-messenger/messenger.cpp 10-gui-messenger/file_transfer.cpp -o $@ $$(pkg-config --cflags --libs $(QT))
+bin/transfer_test: tests/transfer_test.cpp 10-gui-messenger/file_transfer.cpp 10-gui-messenger/file_transfer.h | bin
+	$(CXX) $(CXXFLAGS) -I10-gui-messenger tests/transfer_test.cpp 10-gui-messenger/file_transfer.cpp -o $@ $$(pkg-config --cflags --libs Qt5Core)
+bin/stream_transfer_test: tests/stream_transfer_test.cpp 10-gui-messenger/file_transfer.cpp 10-gui-messenger/file_transfer.h | bin
+	$(CXX) $(CXXFLAGS) -I10-gui-messenger tests/stream_transfer_test.cpp 10-gui-messenger/file_transfer.cpp -o $@ $$(pkg-config --cflags --libs Qt5Core)
 test: all bin/transfer_test bin/stream_transfer_test
 	python3 tests/integration.py
 	bin/transfer_test
